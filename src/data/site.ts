@@ -63,7 +63,11 @@ export const services: Service[] = [
   },
 ];
 
-export const moreServices = [{ slug: 'medication-management', title: 'Medication Management', short: 'Safe, monitored prescribing', icon: 'pill' }];
+export const moreServices = [
+  { slug: 'medication-management', title: 'Medication Management', short: 'Safe, monitored prescribing', icon: 'pill' },
+  { slug: 'genicular-artery-embolization', title: 'Genicular Artery Embolization', short: 'Outpatient relief for chronic knee pain', icon: 'spine' },
+  { slug: 'physical-therapy', title: 'Physical Therapy', short: 'Guided movement to build strength', icon: 'hand' },
+];
 
 export const conditions = [
   { slug: 'back-pain', title: 'Back pain' },
@@ -74,6 +78,12 @@ export const conditions = [
   { slug: 'headaches', title: 'Headaches' },
   { slug: 'fibromyalgia', title: 'Fibromyalgia' },
   { slug: 'joint-pain', title: 'Joint pain' },
+  { slug: 'arm-and-hand-pain', title: 'Arm and hand pain' },
+  { slug: 'carpal-tunnel-syndrome', title: 'Carpal tunnel syndrome' },
+  { slug: 'complex-regional-pain-syndrome', title: 'Complex regional pain syndrome' },
+  { slug: 'cancer-pain', title: 'Cancer pain' },
+  { slug: 'hip-pain', title: 'Hip pain' },
+  { slug: 'sports-injuries', title: 'Sports injuries' },
 ];
 
 export const nav = [

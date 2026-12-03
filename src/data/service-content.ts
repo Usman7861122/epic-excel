@@ -129,6 +129,46 @@ export const servicePages: ServicePage[] = [
     ],
     note: 'Never change or stop a medicine without talking to your doctor.',
   },
+  {
+    slug: 'genicular-artery-embolization', title: 'Genicular Artery Embolization (GAE)', short: 'Outpatient relief for chronic knee pain',
+    lede: 'A non-surgical, image-guided procedure that can ease long-lasting knee pain from arthritis, done through a tiny puncture without a hospital stay.',
+    whatTitle: 'Treating knee pain from the inside',
+    what: ['In knee arthritis, the lining of the joint can become inflamed and grow extra tiny blood vessels. These vessels feed the pain and swelling.', 'In genicular artery embolization, a doctor uses X-ray guidance to reach those small vessels through a thin tube, then blocks them with tiny particles. Less blood flow can mean less inflammation and less pain.'],
+    who: ['Chronic knee pain from osteoarthritis', 'Pain that has not improved with medicine or therapy', 'Pain after injections that wore off', 'People who want to avoid or delay knee replacement', 'People who are not ready or not able to have surgery', 'Active adults who want to keep moving'],
+    benefits: [
+      { title: 'No surgery', text: 'A small puncture instead of a large cut.' },
+      { title: 'Outpatient', text: 'Most people go home the same day.' },
+      { title: 'Quick recovery', text: 'Many people return to light activity within days.' },
+      { title: 'Can delay replacement', text: 'It may give relief while you explore other choices.' },
+    ],
+    steps: [{ title: 'Exam and imaging', text: 'We review your knee, your scans and past treatments to see if you are a fit.' }, { title: 'The procedure', text: 'Using X-ray guidance, the doctor treats the small vessels around the knee. You get comfort medicine.' }, { title: 'Recovery and follow-up', text: 'You rest a short time, go home and we check how your knee is doing.' }],
+    faqs: [
+      { q: 'Is GAE right for everyone?', a: 'No. It is mainly for chronic knee pain from osteoarthritis. We check your history and imaging first.' },
+      { q: 'How long does relief last?', a: 'Results differ from person to person. We will talk about what to expect for you.' },
+      { q: 'What are the risks?', a: 'Every procedure has risks, such as bruising or skin changes. Your doctor will explain them before you decide.' },
+    ],
+    note: 'Please confirm with the clinic that this procedure is offered at the Beaver Falls office before launch.',
+  },
+  {
+    slug: 'physical-therapy', title: 'Physical Therapy', short: 'Guided movement to build strength',
+    lede: 'Hands-on care and simple exercises that ease pain, restore movement and help you stay strong after treatment.',
+    whatTitle: 'Movement as medicine',
+    what: ['Physical therapy teaches your body to move in ways that protect painful areas. It builds strength, flexibility and balance.', 'It works well alongside injections and other treatments. A good plan can make results last longer.'],
+    who: ['Back and neck pain', 'Joint pain and stiffness', 'Recovery after injury or surgery', 'Muscle weakness', 'Poor balance or posture', 'People who want to stay active and independent'],
+    benefits: [
+      { title: 'Less pain', text: 'Gentle movement can calm sore muscles and joints.' },
+      { title: 'More strength', text: 'Strong muscles take pressure off painful areas.' },
+      { title: 'Better movement', text: 'Easier walking, bending and reaching.' },
+      { title: 'Home plan', text: 'Simple exercises you can do on your own.' },
+    ],
+    steps: [{ title: 'Assessment', text: 'We check how you move and what limits you.' }, { title: 'Your plan', text: 'We choose exercises and hands-on care that fit your goals.' }, { title: 'Progress', text: 'We adjust your plan as you get stronger.' }],
+    faqs: [
+      { q: 'Will physical therapy hurt?', a: 'You may feel some soreness as you get stronger. It should not cause sharp pain. Tell your therapist if it does.' },
+      { q: 'How many visits will I need?', a: 'It depends on your condition. We plan this with you.' },
+      { q: 'Can I do it with injections?', a: 'Yes. Many people do both, and it often helps results last.' },
+    ],
+    note: 'Please confirm with the clinic how physical therapy is offered (in the office or by referral) before launch.',
+  },
 ];
 
 for (const x of servicePages) {
