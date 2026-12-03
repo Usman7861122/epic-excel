@@ -1,0 +1,56 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import AppointmentButton from '../../components/AppointmentButton.astro';
+import Icon from '../../components/islands/Icon';
+import { conditionList } from '../../data/condition-content';
+import { localCity } from '../../data/local';
+import { site } from '../../data/site';
+---
+<PageLayout
+  areas
+  title={`Conditions We Treat in ${localCity} | Epic Excel Pain Consultants`}
+  description={`Back pain, neck pain, herniated disc, sciatica, arthritis, headaches, fibromyalgia and joint pain. Find your condition and see how Epic Excel Pain Consultants treats it in ${localCity}.`}
+  heading="Conditions we treat in"
+  accent={localCity}
+  eyebrow="Where does it hurt?"
+  lede="Pick your pain to see what may cause it, which signs to watch for and how our doctors treat it."
+  image={conditionList[0].photos?.[0] ?? '/images/service-non-operative.webp'}
+  imageAlt="A doctor talking with a patient about pain"
+  position="50% 30%"
+  crumbs={[{ label: 'Conditions' }]}
+>
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>All conditions</p>
+      <h2 class="h2 mt-3" data-reveal style="--d:.08s">Find your <em>condition.</em></h2>
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {conditionList.map((c, i) => (
+          <a href={`/conditions/${c.slug}`} class="group relative flex flex-col overflow-hidden rounded-xl border border-line bg-white transition duration-300 hover:-translate-y-1.5 hover:border-brand hover:shadow-[0_26px_44px_-28px_rgba(20,114,184,.75)]" data-reveal style={`--d:${(i % 4) * 0.06}s`}>
+            <div class="aspect-[4/3] overflow-hidden bg-mist">
+              <img src={c.photos?.[0] ?? '/images/service-non-operative.webp'} alt={c.alts?.[0] ?? `${c.title} care`} loading="lazy" width="600" height="450" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="font-display text-2xl text-ink transition-colors group-hover:text-brand">{c.title}</h3>
+              <p class="mt-1.5 flex-1 text-sm leading-relaxed text-muted">{c.short}</p>
+              <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-black text-brand">Learn more <Icon name="arrow" size={14} className="transition group-hover:translate-x-1" /></span>
+            </div>
+            <span class="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-brand to-leaf transition-transform duration-500 group-hover:scale-x-100"></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="on-dark bg-ink py-12 text-white">
+    <div class="wrap flex flex-wrap items-center justify-between gap-6">
+      <div>
+        <h2 class="font-display text-3xl">Not sure what you have?</h2>
+        <p class="mt-1 text-white/75">Book a visit and our doctors will find the cause of your pain.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <AppointmentButton />
+        <a href={site.phoneHref} class="inline-flex items-center gap-2 text-xl font-black"><Icon name="phone" size={20} className="text-mint" /> {site.phone}</a>
+      </div>
+    </div>
+  </section>
+</PageLayout>

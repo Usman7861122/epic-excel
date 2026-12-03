@@ -1,0 +1,48 @@
+---
+import Icon from './islands/Icon';
+import { site } from '../data/site';
+---
+<section id="about" class="section overflow-hidden">
+  <div class="wrap grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+    <!-- image -->
+    <div class="relative lg:col-span-5" data-reveal="left">
+      <div class="relative mx-auto max-w-md">
+        <div class="overflow-hidden rounded-[1.75rem] shadow-[0_40px_70px_-40px_rgba(11,37,64,.6)]">
+        <img src="/images/blog-lower-back-exam.webp" alt="Doctor examining a patient's lower back" width="1200" height="800" loading="lazy" class="aspect-[4/4.6] w-full object-cover object-[30%_30%]" />
+        </div>
+      </div>
+    </div>
+
+    <!-- copy -->
+    <div class="lg:col-span-7 lg:pl-10">
+      <p class="eyebrow" data-reveal>Who we are</p>
+      <h2 class="h2 mt-4" data-reveal style="--d:.08s">Pain care that starts with <em>listening.</em></h2>
+      <p class="mt-5 max-w-2xl text-[1.05rem] leading-relaxed text-muted" data-reveal style="--d:.14s">
+        Epic Excel Pain Consultants treats chronic pain with comprehensive, compassionate care. We bring together medication management, interventional procedures, physical therapy and behavioral approaches, so your plan treats the whole person, not only the sore spot.
+      </p>
+      <p class="mt-4 max-w-2xl leading-relaxed text-muted" data-reveal style="--d:.2s">
+        Today the practice is led by Dr. Tristan Shockley, with Dr. Muhammad Arif and our experienced team. If rest, medicine, physical therapy or chiropractic care have not worked, you are in the right place.
+      </p>
+
+      <div class="mt-7 grid grid-cols-3 gap-2 sm:gap-3" data-reveal style="--d:.26s">
+        <div class="rounded-2xl border border-line bg-white p-3 sm:p-4 transition hover:-translate-y-1 hover:border-brand/40 hover:shadow-lg">
+          <p class="font-display text-3xl sm:text-4xl text-brand">{site.years}</p>
+          <p class="mt-1 text-xs font-bold sm:text-sm">Years of experience</p>
+        </div>
+        <div class="rounded-2xl border border-line bg-white p-3 sm:p-4 transition hover:-translate-y-1 hover:border-brand/40 hover:shadow-lg">
+          <p class="font-display text-3xl sm:text-4xl text-leaf">1</p>
+          <p class="mt-1 text-xs font-bold sm:text-sm">Roof for every procedure</p>
+        </div>
+        <div class="rounded-2xl border border-line bg-white p-3 sm:p-4 transition hover:-translate-y-1 hover:border-brand/40 hover:shadow-lg">
+          <p class="font-display text-3xl sm:text-4xl text-ink">PA</p>
+          <p class="mt-1 text-xs font-bold sm:text-sm">Beaver Falls, Pennsylvania</p>
+        </div>
+      </div>
+
+      <div class="mt-7 flex flex-wrap gap-3" data-reveal style="--d:.32s">
+        <a href="/about" class="btn btn-primary">About our practice <Icon name="arrow" size={16} className="arrow" /></a>
+        <a href="/providers" class="btn btn-outline">Meet our doctors</a>
+      </div>
+    </div>
+  </div>
+</section>

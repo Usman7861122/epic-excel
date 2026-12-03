@@ -1,0 +1,185 @@
+---
+import PageLayout from '../../../layouts/PageLayout.astro';
+import AppointmentButton from '../../../components/AppointmentButton.astro';
+import LocalSection from '../../../components/LocalSection.astro';
+import Icon from '../../../components/islands/Icon';
+import { categoryBase, groups, groupHref, procedures, procedureHref } from '../../../data/treatments';
+import { localCity } from '../../../data/local';
+import { site } from '../../../data/site';
+
+export function getStaticPaths() {
+  return procedures.filter((p) => !p.href).map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const d = p.detail;
+const inGroups = groups.filter((g) => g.items.some((i) => i.to === p.slug));
+const others = procedures.filter((o) => o.slug !== p.slug).slice(0, 6);
+const heroImg = d ? d.photos[0] : '/images/service-pain-procedures.webp';
+const faqLd = d && {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: d.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<PageLayout
+  areas
+  title={`${p.title} in ${localCity} | Epic Excel Pain Consultants`}
+  description={`${p.title} for pain at Epic Excel Pain Consultants in ${localCity}. ${p.text}`}
+  heading={p.title + ' in'}
+  accent={localCity}
+  eyebrow="Pain treatment procedure"
+  lede={p.short + '.'}
+  image={heroImg}
+  imageAlt={d ? d.alts[0] : `${p.title} at Epic Excel Pain Consultants`}
+  position="50% 30%"
+  crumbs={[{ label: 'Services', href: '/services' }, { label: 'Pain Treatment & Procedures', href: categoryBase }, { label: p.title }]}
+>
+  {faqLd && <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />}
+
+  {d ? (
+    <>
+      <!-- overview -->
+      <section class="section">
+        <div class="wrap grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <div class="lg:col-span-7">
+            <p class="eyebrow" data-reveal>What it is</p>
+            <h2 class="h2 mt-3" data-reveal style="--d:.08s">{d.whatIs.title} in <em>{localCity}.</em></h2>
+            {d.whatIs.text.map((t, i) => <p class="mt-4 max-w-2xl text-[1.05rem] leading-relaxed text-muted" data-reveal style={`--d:${0.12 + i * 0.05}s`}>{t}</p>)}
+            <div class="mt-6 flex flex-wrap gap-3" data-reveal style="--d:.24s">
+              <AppointmentButton />
+              <a href={site.phoneHref} class="btn btn-outline"><Icon name="phone" size={16} /> {site.phone}</a>
+            </div>
+          </div>
+          <div class="lg:col-span-5" data-reveal="right">
+            <img src={d.photos[1]} alt={d.alts[1]} loading="lazy" width="900" height="600" class="aspect-[4/3.4] w-full rounded-2xl object-cover shadow-[0_30px_60px_-40px_rgba(11,37,64,.6)]" />
+          </div>
+        </div>
+      </section>
+
+      <!-- often used for (dark) -->
+      <section class="on-dark relative overflow-hidden bg-ink py-16 text-white lg:py-20">
+        <div class="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand/30 blur-3xl"></div>
+        <div class="wrap relative grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <div class="lg:col-span-5" data-reveal>
+            <img src={d.photos[2]} alt={d.alts[2]} loading="lazy" width="900" height="600" class="aspect-[4/3] w-full rounded-2xl object-cover" />
+          </div>
+          <div class="lg:col-span-7">
+            <p class="eyebrow !text-mint" data-reveal>Often used for</p>
+            <h2 class="mt-3 font-display text-[2rem] leading-[1.1] sm:text-4xl" data-reveal style="--d:.08s">Who it can help</h2>
+            <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+              {p.treats.map((t, i) => (
+                <li class="group flex cursor-default items-center gap-3 rounded-lg border border-white/15 bg-white/5 px-4 py-3.5 font-bold transition duration-300 hover:-translate-y-1 hover:border-mint/70 hover:bg-white/10 hover:shadow-[0_18px_30px_-18px_rgba(0,0,0,.8)]" data-reveal style={`--d:${0.1 + i * 0.05}s`}><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-mint/15 text-mint transition duration-300 group-hover:scale-110 group-hover:bg-mint group-hover:text-ink"><Icon name="check" size={16} /></span>{t}</li>
+              ))}
+            </ul>
+            <p class="mt-5 text-sm leading-relaxed text-white/70" data-reveal>Every plan starts with an exam. Whether it is right for you depends on your condition and health history.</p>
+            <div class="mt-6" data-reveal><AppointmentButton /></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- benefits -->
+      <section class="section">
+        <div class="wrap">
+          <div class="max-w-2xl">
+            <p class="eyebrow" data-reveal>Why choose it</p>
+            <h2 class="h2 mt-3" data-reveal style="--d:.08s">What you can <em>expect.</em></h2>
+          </div>
+          <div class="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+            {d.benefits.map((b, i) => (
+              <div class="group relative overflow-hidden bg-white p-6 transition duration-300 hover:bg-mist" data-reveal style={`--d:${i * 0.06}s`}>
+                <span class="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-brand to-leaf transition-transform duration-500 group-hover:scale-x-100"></span>
+                <span class="grid h-10 w-10 place-items-center rounded-lg bg-mist text-brand transition duration-300 group-hover:-translate-y-1 group-hover:rotate-[-6deg] group-hover:bg-brand group-hover:text-white group-hover:shadow-[0_12px_22px_-10px_rgba(20,114,184,.6)]"><Icon name="check" size={20} /></span>
+                <h3 class="mt-4 font-display text-xl transition-colors duration-300 group-hover:text-brand">{b.title}</h3>
+                <p class="mt-1.5 text-sm leading-relaxed text-muted">{b.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <LocalSection topic={p.title} />
+
+      <!-- steps + faq -->
+      <section class="section">
+        <div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-14">
+          <div class="lg:col-span-5">
+            <p class="eyebrow" data-reveal>Your visit</p>
+            <h2 class="h2 mt-3" data-reveal style="--d:.08s">Three <em>simple steps.</em></h2>
+            <ol class="mt-7 space-y-6">
+              {d.steps.map((s, i) => (
+                <li class="flex gap-4" data-reveal style={`--d:${i * 0.07}s`}>
+                  <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand font-display text-lg text-white">{i + 1}</span>
+                  <span><span class="block font-bold text-ink">{s.title}</span><span class="mt-0.5 block text-sm leading-relaxed text-muted">{s.text}</span></span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div class="lg:col-span-7">
+            <p class="eyebrow" data-reveal>Questions</p>
+            <h2 class="h2 mt-3" data-reveal style="--d:.08s">Good to <em>know.</em></h2>
+            <div class="mt-6 divide-y divide-line rounded-2xl border border-line bg-white" data-reveal>
+              {d.faqs.map((f) => (
+                <details class="group px-5 py-4">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-ink">{f.q}<Icon name="chevron" size={16} className="shrink-0 transition group-open:rotate-180" /></summary>
+                  <p class="mt-2 text-sm leading-relaxed text-muted">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  ) : (
+    <>
+      <section class="section">
+        <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-14">
+          <div class="lg:col-span-8">
+            <p class="eyebrow" data-reveal>What it is</p>
+            <h2 class="h2 mt-3" data-reveal style="--d:.08s">About {p.title.toLowerCase()} in <em>{localCity}.</em></h2>
+            <p class="mt-4 max-w-2xl text-[1.05rem] leading-relaxed text-muted" data-reveal style="--d:.14s">{p.text}</p>
+            <h3 class="mt-9 font-display text-2xl" data-reveal>Often used for</h3>
+            <ul class="mt-3 grid gap-2 sm:grid-cols-2" data-reveal style="--d:.06s">
+              {p.treats.map((t) => <li class="flex items-center gap-2 rounded-md border border-line bg-white px-3.5 py-2.5 text-[.95rem] font-bold text-ink"><Icon name="check" size={15} className="text-leaf" />{t}</li>)}
+            </ul>
+            {inGroups.length > 0 && (
+              <div class="mt-9" data-reveal>
+                <h3 class="font-display text-2xl">Found in these treatment groups</h3>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  {inGroups.map((g) => <a href={groupHref(g)} class="rounded-md border border-line bg-mist px-3.5 py-2 text-sm font-bold text-ink transition hover:border-brand hover:bg-brand hover:text-white">{g.title}</a>)}
+                </div>
+              </div>
+            )}
+            <p class="mt-9 rounded-lg bg-mist p-4 text-sm leading-relaxed text-muted" data-reveal>Every plan starts with an exam and a talk with your doctor. Whether this treatment is right for you depends on your condition and health history.</p>
+          </div>
+          <aside class="lg:col-span-4">
+            <div class="on-dark rounded-2xl bg-ink p-6 text-white lg:sticky lg:top-28" data-reveal>
+              <h3 class="font-display text-2xl leading-tight">Ask about {p.title.toLowerCase()}</h3>
+              <p class="mt-2 text-sm text-white/75">Talk with our team and find out if it fits your care plan.</p>
+              <div class="mt-4"><AppointmentButton /></div>
+              <a href={site.phoneHref} class="mt-4 inline-flex items-center gap-2 text-xl font-black"><Icon name="phone" size={20} className="text-mint" /> {site.phone}</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <LocalSection topic={p.title} />
+    </>
+  )}
+
+  <!-- more procedures -->
+  <section class="section !pt-0">
+    <div class="wrap">
+      <div class="flex items-end justify-between gap-4">
+        <h2 class="font-display text-3xl" data-reveal>More pain procedures</h2>
+        <a href={categoryBase} class="inline-flex items-center gap-1.5 text-sm font-black text-brand hover:underline">All procedures <Icon name="arrow" size={14} /></a>
+      </div>
+      <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {others.map((o) => (
+          <a href={procedureHref(o)} class="group flex items-center justify-between gap-3 rounded-lg border border-line bg-white px-4 py-3.5 transition hover:border-brand hover:bg-brand hover:text-white" data-reveal>
+            <span><span class="block font-bold">{o.title}</span><span class="block text-sm text-muted transition group-hover:text-white/80">{o.short}</span></span>
+            <Icon name="arrow" size={15} />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</PageLayout>

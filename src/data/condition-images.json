@@ -1,0 +1,114 @@
+{
+  "back-pain": [
+    {
+      "file": "condition-back-pain-1",
+      "alt": "A patient pointing to where the back muscle hurts"
+    },
+    {
+      "file": "condition-back-pain-2",
+      "alt": "A doctor treating a patient's lower back"
+    },
+    {
+      "file": "condition-back-pain-3",
+      "alt": "A caregiver checking an older patient's back pain"
+    }
+  ],
+  "neck-pain": [
+    {
+      "file": "condition-neck-pain-1",
+      "alt": "A nurse checking a senior man's neck"
+    },
+    {
+      "file": "condition-neck-pain-2",
+      "alt": "A young woman with neck pain being examined"
+    },
+    {
+      "file": "condition-neck-pain-3",
+      "alt": "An orthopedist examining a patient's injured neck"
+    }
+  ],
+  "herniated-disc": [
+    {
+      "file": "condition-herniated-disc-1",
+      "alt": "A surgeon showing a herniated disc on a spine model"
+    },
+    {
+      "file": "condition-herniated-disc-2",
+      "alt": "A doctor's hand on an artificial herniated disc"
+    },
+    {
+      "file": "condition-herniated-disc-3",
+      "alt": "A medical professional pointing at a spine model to teach a patient"
+    }
+  ],
+  "sciatica": [
+    {
+      "file": "condition-sciatica-1",
+      "alt": "A woman with back and leg pain"
+    },
+    {
+      "file": "condition-sciatica-2",
+      "alt": "An older woman holding her painful thigh"
+    },
+    {
+      "file": "condition-sciatica-3",
+      "alt": "A man with lower back pain that spreads to the buttock"
+    }
+  ],
+  "arthritis": [
+    {
+      "file": "condition-arthritis-1",
+      "alt": "An older adult gently massaging a sore hand"
+    },
+    {
+      "file": "condition-arthritis-2",
+      "alt": "An older woman holding her painful fingers"
+    },
+    {
+      "file": "condition-arthritis-3",
+      "alt": "A senior woman with hand and wrist pain"
+    }
+  ],
+  "headaches": [
+    {
+      "file": "condition-headaches-1",
+      "alt": "A young woman suffering from a migraine headache"
+    },
+    {
+      "file": "condition-headaches-2",
+      "alt": "A woman with a headache resting on a sofa"
+    },
+    {
+      "file": "condition-headaches-3",
+      "alt": "A woman pressing her temples to ease pain"
+    }
+  ],
+  "fibromyalgia": [
+    {
+      "file": "condition-fibromyalgia-1",
+      "alt": "An older woman talking with a doctor about shoulder and neck pain"
+    },
+    {
+      "file": "condition-fibromyalgia-2",
+      "alt": "A female doctor examining a mature woman's back"
+    },
+    {
+      "file": "condition-fibromyalgia-3",
+      "alt": "A woman with finger pain"
+    }
+  ],
+  "joint-pain": [
+    {
+      "file": "condition-joint-pain-1",
+      "alt": "An orthopedic doctor examining a patient's painful knee"
+    },
+    {
+      "file": "condition-joint-pain-2",
+      "alt": "A healthcare professional assessing a senior man's knee"
+    },
+    {
+      "file": "condition-joint-pain-3",
+      "alt": "A patient at a knee pain rehabilitation appointment"
+    }
+  ]
+}

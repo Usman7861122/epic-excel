@@ -1,0 +1,35 @@
+---
+import Icon from './islands/Icon';
+import ContactForm from './islands/ContactForm';
+import { site } from '../data/site';
+const a = site.address;
+const q = encodeURIComponent(`${a.street}, ${a.city}, ${a.state} ${a.zip}`);
+---
+<section id="contact" class="section section-tight-top">
+  <div class="wrap">
+    <div class="grid overflow-hidden rounded-[1.75rem] border border-line bg-white shadow-[0_40px_80px_-50px_rgba(11,37,64,.5)] lg:grid-cols-12">
+      <div class="on-dark relative overflow-hidden bg-ink p-7 text-white sm:p-9 lg:col-span-5">
+        <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand/40 blur-3xl"></div>
+        <div class="relative">
+          <p class="eyebrow eyebrow-light" data-reveal>Get in touch</p>
+          <h2 class="h2 mt-4" data-reveal style="--d:.08s">Ready to feel <em>better?</em></h2>
+          <p class="mt-3 text-white/75" data-reveal style="--d:.14s">Call, write or stop by. A real person answers, and we will find a time that works.</p>
+
+          <ul class="mt-6 grid gap-4" data-reveal style="--d:.2s">
+            <li class="flex gap-3.5"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-white/10 text-mint"><Icon name="phone" size={18} /></span><span><span class="block text-xs font-black uppercase tracking-[.16em] text-white/50">Call us</span><a href={site.phoneHref} class="text-lg font-bold hover:text-mint">{site.phone}</a></span></li>
+            <li class="flex gap-3.5"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-white/10 text-mint"><Icon name="pin" size={18} /></span><span><span class="block text-xs font-black uppercase tracking-[.16em] text-white/50">Visit us</span><span>{a.street}<br />{a.city}, {a.state} {a.zip}</span></span></li>
+            <li class="flex gap-3.5"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-white/10 text-mint"><Icon name="clock" size={18} /></span><span><span class="block text-xs font-black uppercase tracking-[.16em] text-white/50">Hours</span><span>{site.hours}<br /><span class="text-white/60">Closed Saturday and Sunday</span></span></span></li>
+            <li class="flex gap-3.5"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-white/10 text-mint"><Icon name="mail" size={18} /></span><span><span class="block text-xs font-black uppercase tracking-[.16em] text-white/50">Email</span><a href={`mailto:${site.email}`} class="break-all hover:text-mint">{site.email}</a></span></li>
+          </ul>
+
+          <iframe title="Map to Epic Excel Pain Consultants" src={`https://www.google.com/maps?q=${q}&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="mt-6 h-36 w-full rounded-xl border-0 opacity-90 grayscale transition hover:grayscale-0"></iframe>
+        </div>
+      </div>
+      <div class="p-7 sm:p-9 lg:col-span-7">
+        <h3 class="text-3xl">Request an appointment</h3>
+        <p class="mb-6 mt-1 text-muted">Fill in the form and our team will call you back.</p>
+        <ContactForm client:visible />
+      </div>
+    </div>
+  </div>
+</section>

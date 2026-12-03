@@ -1,0 +1,54 @@
+---
+import Icon from './islands/Icon';
+import { services } from '../data/site';
+---
+<section id="services" class="section bg-mist">
+  <div class="wrap">
+    <div class="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+      <div>
+        <p class="eyebrow" data-reveal>Our services</p>
+        <h2 class="h2 mt-4 max-w-xl" data-reveal style="--d:.08s">Treatments for every kind of <em>pain.</em></h2>
+      </div>
+      <div class="max-w-md" data-reveal style="--d:.14s">
+        <p class="text-muted">From gentle non-operative care to advanced procedures. Hover a card to see what each treatment does.</p>
+        <a href="/services" class="mt-3 inline-flex items-center gap-2 text-sm font-black uppercase tracking-[.14em] text-brand hover:gap-3 transition-all">View all services <Icon name="arrow" size={16} /></a>
+      </div>
+    </div>
+
+    <div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+      {services.map((s, i) => (
+        <a href={`/services/${s.slug}`} class="svc group relative block aspect-[4/3.5] overflow-hidden sm:aspect-[4/4.6] rounded-2xl bg-ink" data-reveal="zoom" style={`--d:${(i % 3) * 0.1}s`}>
+          <img src={s.image} alt={s.title} width="1400" height="933" loading="lazy" class="svc-img absolute inset-0 h-full w-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-ink/10"></div>
+          <span class="absolute left-4 top-4 grid h-11 w-11 place-items-center rounded-xl border border-white/30 bg-white/15 text-white backdrop-blur-md transition group-hover:bg-leaf group-hover:border-leaf">
+            <Icon name={s.icon} />
+          </span>
+
+          <div class="absolute inset-x-0 bottom-0 p-5 text-white">
+            <h3 class="text-[1.45rem] leading-tight">{s.title}</h3>
+            <div class="svc-more">
+              <div>
+                <span class="mt-3 block h-px w-10 bg-mint"></span>
+                <p class="mt-3 text-[.92rem] leading-relaxed text-white/85">{s.text}</p>
+                <span class="mt-4 inline-flex items-center gap-2 text-xs font-black uppercase tracking-[.16em] text-mint">Learn more <Icon name="arrow" size={14} /></span>
+              </div>
+            </div>
+          </div>
+          <span class="svc-ring pointer-events-none absolute inset-0 rounded-2xl"></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .svc-img { transition: transform 1.1s cubic-bezier(.16, 1, .3, 1); }
+  .svc:hover .svc-img { transform: scale(1.07); }
+  .svc-ring { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); transition: box-shadow .4s; }
+  .svc:hover .svc-ring { box-shadow: inset 0 0 0 1.5px var(--color-mint); }
+  /* description slides up on hover (always open on touch screens) */
+  .svc-more { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .5s cubic-bezier(.16, 1, .3, 1), opacity .4s; }
+  .svc-more > div { overflow: hidden; }
+  .svc:hover .svc-more, .svc:focus-visible .svc-more { grid-template-rows: 1fr; opacity: 1; }
+  @media (hover: none) { .svc-more { grid-template-rows: 1fr; opacity: 1; } }
+</style>

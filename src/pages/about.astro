@@ -1,0 +1,154 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import AppointmentButton from '../components/AppointmentButton.astro';
+import Icon from '../components/islands/Icon';
+import WhyChoose from '../components/islands/WhyChoose';
+import Testimonials from '../components/islands/Testimonials';
+import { approach, site, team } from '../data/site';
+
+const credentials = [
+  { icon: 'heart', title: 'Board certified', text: 'Dr. Arif is board certified in pain management and in physical medicine and rehabilitation (PM&R).' },
+  { icon: 'hand', title: 'FAAPMR fellow', text: 'Fellow of the American Academy of Physical Medicine and Rehabilitation.' },
+  { icon: 'syringe', title: 'Physician-led care', text: 'Dr. Tristan Shockley, a pain management physician, leads the practice as owner.' },
+  { icon: 'pill', title: 'Nurse practitioner', text: 'Jenna Haaf, CRNP, supports your plan from the first visit to every follow-up.' },
+];
+const leaders = [team[0], team[1]];
+---
+<PageLayout
+  title="About Us | Epic Excel Pain Consultants, Beaver Falls, PA"
+  description="Meet Epic Excel Pain Consultants in Beaver Falls, PA. Physician-led pain care with medication management, procedures, rehabilitation and regenerative medicine under one roof."
+  heading="About Epic Excel Pain Consultants"
+  eyebrow="About us"
+  lede="Physician-led pain care in Beaver Falls, Pennsylvania. We listen first, explain in plain words, and build a plan that fits your life."
+  image="/images/about-team-clinic.webp"
+  imageAlt="Epic Excel Pain Consultants doctors and nurses standing together in a bright clinic hallway"
+  position="50% 30%"
+  crumbs={[{ label: 'About us' }]}
+>
+  <!-- story -->
+  <section class="section">
+    <div class="wrap grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+      <div class="lg:col-span-6">
+        <p class="eyebrow" data-reveal>Our story</p>
+        <h2 class="h2 mt-4" data-reveal style="--d:.08s">A practice built on <em>taking the time.</em></h2>
+        <p class="mt-5 text-[1.05rem] leading-relaxed text-muted" data-reveal style="--d:.14s">
+          Epic Excel Pain Consultants treats chronic pain with comprehensive, compassionate care. For {site.years} years, patients in Beaver Falls and the surrounding area have come to us when rest, medicine, physical therapy or chiropractic care did not give them lasting relief.
+        </p>
+        <p class="mt-4 leading-relaxed text-muted" data-reveal style="--d:.2s">
+          Today the practice is led by Dr. Tristan Shockley, working side by side with Dr. Muhammad Arif and our team. We bring medication management, interventional procedures, physical rehabilitation, regenerative medicine and behavioral support together, so you are treated as a whole person.
+        </p>
+        <ul class="mt-6 grid gap-3 sm:grid-cols-2" data-reveal style="--d:.26s">
+          {['We listen to your full story', 'We explain the cause in plain words', 'We build a plan around your life', 'We stay with you after treatment'].map((t) => (
+            <li class="flex items-start gap-2.5 text-[.95rem] font-bold text-ink">
+              <span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-leaf/15 text-leaf"><Icon name="check" size={12} /></span>
+              {t}
+            </li>
+          ))}
+        </ul>
+        <div class="mt-7 flex flex-wrap gap-3" data-reveal style="--d:.32s">
+          <AppointmentButton />
+          <a href="/providers" class="btn btn-outline">Meet our doctors <Icon name="arrow" size={15} /></a>
+        </div>
+      </div>
+      <div class="relative lg:col-span-6" data-reveal="right">
+        <div class="overflow-hidden rounded-[1.75rem] shadow-[0_40px_70px_-40px_rgba(11,37,64,.6)]">
+          <img src="/images/about-caring-doctor.webp" alt="A doctor gently holding the hand of a smiling senior patient" width="1600" height="1066" loading="lazy" class="aspect-[4/3.4] w-full object-cover" />
+        </div>
+        <div class="absolute -bottom-4 left-4 flex items-center gap-3 rounded-xl border border-line bg-white px-4 py-3 shadow-xl sm:left-6">
+          <span class="font-display text-3xl text-brand">{site.years}</span>
+          <span class="text-xs font-bold leading-tight text-ink">years caring for<br />Beaver Falls patients</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- leadership -->
+  <section class="on-dark section relative overflow-hidden bg-ink text-white">
+    <div class="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand/25 blur-3xl"></div>
+    <div class="wrap relative grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+      <div class="lg:col-span-5">
+        <p class="eyebrow eyebrow-light" data-reveal>Leadership</p>
+        <h2 class="h2 mt-4" data-reveal style="--d:.08s">Experienced hands, <em>fresh leadership.</em></h2>
+        <p class="mt-5 leading-relaxed text-white/75" data-reveal style="--d:.14s">
+          Dr. Shockley is the new owner of the practice. Dr. Arif, whose care many patients already know and trust, continues to see patients. Your care stays steady, with the same team and a clear plan.
+        </p>
+        <a href="/providers" class="btn btn-light mt-6" data-reveal style="--d:.2s">All providers <Icon name="arrow" size={15} /></a>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+        {leaders.map((m, i) => (
+          <a href={m.href} class="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 transition duration-300 hover:-translate-y-1 hover:border-mint/40" data-reveal style={`--d:${0.1 + i * 0.1}s`}>
+            <img src={m.image} alt={m.name} width="600" height="700" loading="lazy" class="aspect-[4/4.2] w-full object-cover object-top transition duration-700 group-hover:scale-105" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/80 to-transparent p-4 pt-14">
+              <p class="font-display text-xl leading-tight">{m.name}</p>
+              <p class="mt-1 text-xs text-mint">{m.role}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- credentials -->
+  <section class="section">
+    <div class="wrap">
+      <div class="max-w-2xl">
+        <p class="eyebrow" data-reveal>Credentials</p>
+        <h2 class="h2 mt-4" data-reveal style="--d:.08s">Trained, certified and <em>easy to talk to.</em></h2>
+      </div>
+      <div class="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        {credentials.map((c, i) => (
+          <div class="group bg-white p-6 transition duration-300 hover:bg-mist" data-reveal style={`--d:${i * 0.07}s`}>
+            <span class="grid h-11 w-11 place-items-center rounded-lg bg-brand/10 text-brand transition group-hover:bg-brand group-hover:text-white"><Icon name={c.icon} /></span>
+            <h3 class="mt-4 text-[1.3rem] leading-tight">{c.title}</h3>
+            <p class="mt-1.5 text-[.92rem] leading-relaxed text-muted">{c.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- under one roof -->
+  <section class="section bg-mist">
+    <div class="wrap grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+      <div class="lg:col-span-5" data-reveal="left">
+        <div class="overflow-hidden rounded-[1.75rem] shadow-[0_40px_70px_-40px_rgba(11,37,64,.55)]">
+          <img src="/images/about-clinic-lounge.webp" alt="Bright, calm waiting room with a green plant wall and a comfortable sofa" width="1600" height="900" loading="lazy" class="aspect-[4/4.4] w-full object-cover object-[35%_50%]" />
+        </div>
+      </div>
+      <div class="lg:col-span-7">
+        <p class="eyebrow" data-reveal>Under one roof</p>
+        <h2 class="h2 mt-4" data-reveal style="--d:.08s">Five kinds of care, <em>one calm place.</em></h2>
+        <p class="mt-4 max-w-xl leading-relaxed text-muted" data-reveal style="--d:.14s">You should not have to travel around town to treat one pain. Here is what you can get at our Beaver Falls office.</p>
+        <div class="mt-6 grid gap-3 sm:grid-cols-2">
+          {approach.map((a, i) => (
+            <a href={a.href} class="group flex items-center gap-3 rounded-xl border border-line bg-white p-3.5 last:odd:sm:col-span-2 transition duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-[0_18px_36px_-24px_rgba(11,37,64,.4)]" data-reveal style={`--d:${0.16 + i * 0.05}s`}>
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand/10 text-brand transition group-hover:bg-brand group-hover:text-white"><Icon name={a.icon} size={18} /></span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-[.95rem] font-bold leading-tight text-ink">{a.name}</span>
+                <span class="block text-xs text-muted">{a.text}</span>
+              </span>
+              <Icon name="arrow" size={15} className="shrink-0 text-muted/50 transition group-hover:translate-x-1 group-hover:text-brand" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <WhyChoose client:visible />
+  <Testimonials client:visible />
+
+  <!-- closing call -->
+  <section class="on-dark relative overflow-hidden bg-gradient-to-r from-ink to-ink-2 py-12 text-white">
+    <div class="wrap flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+      <div>
+        <h2 class="font-display text-3xl leading-tight sm:text-4xl">Ready to feel like yourself again?</h2>
+        <p class="mt-2 text-white/75">Call {site.phone} or book online. Mon–Fri, 8:00 AM – 4:30 PM.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <AppointmentButton />
+        <a href={site.phoneHref} class="btn btn-light"><Icon name="phone" size={16} /> {site.phone}</a>
+      </div>
+    </div>
+  </section>
+</PageLayout>

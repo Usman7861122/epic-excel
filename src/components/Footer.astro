@@ -1,0 +1,47 @@
+---
+import Icon from './islands/Icon';
+import { services, site } from '../data/site';
+const a = site.address;
+const year = new Date().getFullYear();
+---
+<footer class="on-dark bg-ink text-white/75">
+  <div class="wrap grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+    <div>
+      <a href="/" class="inline-block rounded-lg bg-white px-3 py-2"><img src="/images/cropped-epic-logo-1.webp" alt={site.name} width="150" height="56" class="h-11 w-auto" /></a>
+      <p class="mt-4 max-w-xs text-sm leading-relaxed">Comprehensive, compassionate pain care in Beaver Falls, Pennsylvania. Led by Dr. Tristan Shockley.</p>
+      <a href="/contact" class="btn btn-appt mt-5"><span class="spark"></span><span class="spark"></span><span class="spark"></span><Icon name="calendar" size={16} /> Book appointment</a>
+    </div>
+    <div>
+      <h4 class="font-display text-xl text-white">Services</h4>
+      <ul class="mt-4 grid gap-2.5 text-sm">
+        {services.map((s) => <li><a class="transition hover:pl-1 hover:text-mint" href={`/services/${s.slug}`}>{s.title}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-display text-xl text-white">Practice</h4>
+      <ul class="mt-4 grid gap-2.5 text-sm">
+        <li><a class="transition hover:pl-1 hover:text-mint" href="/about">About us</a></li>
+        <li><a class="transition hover:pl-1 hover:text-mint" href="/providers">Our providers</a></li>
+        <li><a class="transition hover:pl-1 hover:text-mint" href="/conditions">Conditions</a></li>
+        <li><a class="transition hover:pl-1 hover:text-mint" href="/blog">Blog</a></li>
+        <li><a class="transition hover:pl-1 hover:text-mint" href="/contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-display text-xl text-white">Visit us</h4>
+      <ul class="mt-4 grid gap-3 text-sm">
+        <li class="flex gap-2.5"><Icon name="pin" size={17} className="mt-0.5 shrink-0 text-mint" /><span>{a.street}<br />{a.city}, {a.state} {a.zip}</span></li>
+        <li class="flex gap-2.5"><Icon name="phone" size={17} className="mt-0.5 shrink-0 text-mint" /><a href={site.phoneHref} class="hover:text-mint">{site.phone}</a></li>
+        <li class="flex gap-2.5"><Icon name="clock" size={17} className="mt-0.5 shrink-0 text-mint" /><span>{site.hours}</span></li>
+        <li class="flex gap-2.5"><Icon name="mail" size={17} className="mt-0.5 shrink-0 text-mint" /><a href={`mailto:${site.email}`} class="break-all hover:text-mint">{site.email}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="wrap flex flex-col items-center justify-between gap-2 py-5 text-xs text-white/55 md:flex-row">
+      <p>© {year} {site.name}. All rights reserved.</p>
+      <p>In a medical emergency, call 911.</p>
+      <p class="flex flex-wrap justify-center gap-x-4 gap-y-1"><a href="/privacy" class="hover:text-white">Privacy</a><a href="/terms" class="hover:text-white">Terms</a><a href="/notice-of-privacy-practices" class="hover:text-white">HIPAA notice</a><a href="/cookie-policy" class="hover:text-white">Cookies</a><a href="/accessibility" class="hover:text-white">Accessibility</a><a href="/medical-disclaimer" class="hover:text-white">Disclaimer</a><button type="button" data-cookie-settings class="hover:text-white">Cookie settings</button></p>
+    </div>
+  </div>
+</footer>

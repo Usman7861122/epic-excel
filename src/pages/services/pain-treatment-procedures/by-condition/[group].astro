@@ -1,0 +1,68 @@
+---
+import PageLayout from '../../../../layouts/PageLayout.astro';
+import AppointmentButton from '../../../../components/AppointmentButton.astro';
+import LocalSection from '../../../../components/LocalSection.astro';
+import { localCity } from '../../../../data/local';
+import Icon from '../../../../components/islands/Icon';
+import { categoryBase, groups, groupHref, itemHref } from '../../../../data/treatments';
+import { site } from '../../../../data/site';
+
+export function getStaticPaths() {
+  return groups.map((g) => ({ params: { group: g.slug }, props: { g } }));
+}
+const { g } = Astro.props;
+const others = groups.filter((o) => o.slug !== g.slug);
+---
+<PageLayout
+  areas
+  title={`${g.title} Treatment in Beaver Falls, PA | Epic Excel Pain Consultants`}
+  description={`${g.title} treatments at Epic Excel Pain Consultants in Beaver Falls, PA. ${g.lede}`}
+  heading={g.title + ' treatment in'}
+  accent={localCity}
+  eyebrow="Pain treatments by condition"
+  lede={g.lede}
+  image="/images/service-pain-procedures.webp"
+  imageAlt={`${g.title} treatments`}
+  crumbs={[{ label: 'Services', href: '/services' }, { label: 'Pain Treatment & Procedures', href: categoryBase }, { label: g.title }]}
+>
+  <section class="section">
+    <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-14">
+      <div class="lg:col-span-8">
+        <p class="eyebrow" data-reveal>{g.items.length} treatments</p>
+        <h2 class="h2 mt-3" data-reveal style="--d:.08s">Treatments for <em>{g.title.toLowerCase()}.</em></h2>
+        <ul class="mt-6 grid gap-2">
+          {g.items.map((i, n) => {
+            const href = itemHref(i.to);
+            return (
+              <li data-reveal style={`--d:${Math.min(n, 8) * 0.03}s`}>
+                {href ? (
+                  <a href={href} class="group flex items-center justify-between gap-4 rounded-md border border-line bg-white px-4 py-3.5 font-bold transition hover:border-brand hover:bg-brand hover:text-white">{i.title}<Icon name="arrow" size={15} /></a>
+                ) : (
+                  <div class="rounded-md border border-line bg-mist px-4 py-3.5 font-bold text-ink">{i.title}</div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        <p class="mt-6 rounded-lg bg-mist p-4 text-sm leading-relaxed text-muted" data-reveal>Your doctor will choose from these options after an exam. You do not need to pick one yourself.</p>
+      </div>
+      <aside class="lg:col-span-4">
+        <div class="space-y-5 lg:sticky lg:top-28">
+          <div class="on-dark rounded-2xl bg-ink p-6 text-white" data-reveal>
+            <h3 class="font-display text-2xl leading-tight">Book a visit</h3>
+            <p class="mt-2 text-sm text-white/75">We will find the source of your pain and talk through your options.</p>
+            <div class="mt-4"><AppointmentButton /></div>
+            <a href={site.phoneHref} class="mt-4 inline-flex items-center gap-2 text-xl font-black"><Icon name="phone" size={20} className="text-mint" /> {site.phone}</a>
+          </div>
+          <div class="rounded-2xl bg-mist p-6" data-reveal style="--d:.08s">
+            <h3 class="font-display text-2xl">Other pain types</h3>
+            <ul class="mt-3">
+              {others.map((o) => <li><a href={groupHref(o)} class="flex items-center justify-between border-b border-line py-2 text-[.93rem] font-bold text-ink hover:text-brand">{o.title}<Icon name="arrow" size={13} /></a></li>)}
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <LocalSection topic={g.title + ' treatment'} />
+</PageLayout>

@@ -1,0 +1,86 @@
+{
+  "non-operative-pain-treatment": [
+    {
+      "file": "service-non-operative-pain-treatment-1",
+      "alt": "An osteopath examining a young woman's back in a modern clinic"
+    },
+    {
+      "file": "service-non-operative-pain-treatment-2",
+      "alt": "A physiotherapist giving back pain advice to an older woman"
+    },
+    {
+      "file": "service-non-operative-pain-treatment-3",
+      "alt": "A physical therapist treating spine and shoulder pain"
+    }
+  ],
+  "lumbar-decompression": [
+    {
+      "file": "service-lumbar-decompression-1",
+      "alt": "A senior man with pain in his lower spine"
+    },
+    {
+      "file": "service-lumbar-decompression-2",
+      "alt": "A senior man wearing a back support for pain"
+    },
+    {
+      "file": "service-lumbar-decompression-3",
+      "alt": "A senior man sitting with lower back pain"
+    }
+  ],
+  "regenerative-medicine": [
+    {
+      "file": "service-regenerative-medicine-1",
+      "alt": "A doctor giving a platelet-rich plasma injection in the knee"
+    },
+    {
+      "file": "service-regenerative-medicine-2",
+      "alt": "A doctor preparing a regenerative injection for a patient"
+    },
+    {
+      "file": "service-regenerative-medicine-3",
+      "alt": "A doctor giving a joint injection to a patient"
+    }
+  ],
+  "substance-abuse-treatment": [
+    {
+      "file": "service-substance-abuse-treatment-1",
+      "alt": "A man meeting a counselor in a therapy session"
+    },
+    {
+      "file": "service-substance-abuse-treatment-2",
+      "alt": "A compassionate doctor talking with a patient"
+    },
+    {
+      "file": "service-substance-abuse-treatment-3",
+      "alt": "A counselor and patient talking in an office"
+    }
+  ],
+  "medical-marijuana-certification": [
+    {
+      "file": "service-medical-marijuana-certification-1",
+      "alt": "A doctor in a consultation with a senior patient"
+    },
+    {
+      "file": "service-medical-marijuana-certification-2",
+      "alt": "A doctor and patient talking in a clinic office"
+    },
+    {
+      "file": "service-medical-marijuana-certification-3",
+      "alt": "A doctor and patient in a consultation about a diagnosis"
+    }
+  ],
+  "medication-management": [
+    {
+      "file": "service-medication-management-1",
+      "alt": "A doctor explaining prescription medicine to a patient"
+    },
+    {
+      "file": "service-medication-management-2",
+      "alt": "A doctor advising a patient about prescription medicine"
+    },
+    {
+      "file": "service-medication-management-3",
+      "alt": "A doctor explaining medication to a patient in a clinic"
+    }
+  ]
+}

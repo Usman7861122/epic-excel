@@ -1,0 +1,42 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import GetInTouch from '../components/GetInTouch.astro';
+import Icon from '../components/islands/Icon';
+import { site } from '../data/site';
+const a = site.address;
+const q = encodeURIComponent(`${a.street}, ${a.city}, ${a.state} ${a.zip}`);
+const cards = [
+  { icon: 'phone', title: 'Call us', text: site.phone, href: site.phoneHref },
+  { icon: 'mail', title: 'Email us', text: site.email, href: `mailto:${site.email}` },
+  { icon: 'pin', title: 'Visit us', text: `${a.street}, ${a.city}, ${a.state} ${a.zip}`, href: `https://www.google.com/maps/search/?api=1&query=${q}` },
+  { icon: 'clock', title: 'Office hours', text: site.hours, href: undefined },
+];
+---
+<PageLayout
+  title="Contact Us | Epic Excel Pain Consultants, Beaver Falls, PA"
+  description="Call, email or visit Epic Excel Pain Consultants at 2777 Darlington Rd, Beaver Falls, PA. Book an appointment or send us a message."
+  heading="Contact us"
+  eyebrow="We are here to help"
+  lede="Call, write or stop by. Our team will answer your questions and help you book a visit."
+  image="/images/about-team-clinic.webp"
+  imageAlt="The care team at Epic Excel Pain Consultants"
+  position="50% 35%"
+  crumbs={[{ label: 'Contact' }]}
+>
+  <section class="section !pb-0">
+    <div class="wrap grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {cards.map((c, i) => {
+        const Tag = c.href ? 'a' : 'div';
+        return (
+          <Tag href={c.href} class="group rounded-xl border border-line bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_24px_40px_-26px_rgba(11,37,64,.4)]" data-reveal style={`--d:${i * 0.06}s`}>
+            <span class="grid h-10 w-10 place-items-center rounded-lg bg-mist text-brand transition group-hover:bg-brand group-hover:text-white"><Icon name={c.icon as any} size={20} /></span>
+            <h2 class="mt-3 font-display text-xl text-ink">{c.title}</h2>
+            <p class="mt-1 text-sm leading-snug text-muted">{c.text}</p>
+          </Tag>
+        );
+      })}
+    </div>
+    <p class="wrap mt-5 text-sm text-muted" data-reveal>Please do not send private health details by email or this form. In an emergency, call 911.</p>
+  </section>
+  <GetInTouch />
+</PageLayout>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroIsland from '../components/islands/HeroIsland';
+import WhoWeAre from '../components/WhoWeAre.astro';
+import Services from '../components/Services.astro';
+import WhyChoose from '../components/islands/WhyChoose';
+import Testimonials from '../components/islands/Testimonials';
+import Team from '../components/Team.astro';
+import Blog from '../components/Blog.astro';
+import GetInTouch from '../components/GetInTouch.astro';
+---
+<BaseLayout
+  title="Pain Management Doctors in Beaver Falls, PA | Epic Excel Pain Consultants"
+  description="Epic Excel Pain Consultants offers compassionate chronic pain care in Beaver Falls, PA: procedures, non-operative treatment, regenerative medicine and more. Book your visit today."
+>
+  <HeroIsland client:load />
+  <WhoWeAre />
+  <Services />
+  <WhyChoose client:visible />
+  <Testimonials client:visible />
+  <Team />
+  <Blog />
+  <GetInTouch />
+</BaseLayout>

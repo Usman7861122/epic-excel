@@ -1,0 +1,72 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import AppointmentButton from '../../components/AppointmentButton.astro';
+import Icon from '../../components/islands/Icon';
+import { patientPages } from '../../data/patients';
+import { site } from '../../data/site';
+export function getStaticPaths() {
+  return patientPages.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const others = patientPages.filter((o) => o.slug !== p.slug);
+---
+<PageLayout
+  title={`${p.title} | Epic Excel Pain Consultants, Beaver Falls, PA`}
+  description={`${p.title}: ${p.lede}`}
+  heading={p.title}
+  eyebrow="For patients"
+  lede={p.lede}
+  image={p.image}
+  imageAlt={p.imageAlt}
+  position="50% 40%"
+  crumbs={[{ label: 'Patients', href: '/patients' }, { label: p.title }]}
+>
+  <section class="section">
+    <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-14">
+      <div class="lg:col-span-8">
+        {p.sections.map((s, i) => (
+          <div class="group rounded-xl border border-line bg-white p-6 transition duration-300 hover:border-brand/40 hover:shadow-[0_24px_44px_-30px_rgba(11,37,64,.4)] [&:not(:first-child)]:mt-4" data-reveal style={`--d:${Math.min(i, 5) * 0.05}s`}>
+            <h2 class="font-display text-2xl text-ink"><span class="mr-2 inline-grid h-8 w-8 place-items-center rounded-md bg-mist text-base text-brand transition group-hover:bg-brand group-hover:text-white">{i + 1}</span>{s.h}</h2>
+            {s.text && <p class="mt-3 leading-relaxed text-muted">{s.text}</p>}
+            {s.items && <ul class="mt-3 grid gap-2 sm:grid-cols-2">{s.items.map((t) => <li class="flex gap-2.5 text-[.95rem] leading-snug text-ink"><Icon name="check" size={16} className="mt-0.5 shrink-0 text-leaf" />{t}</li>)}</ul>}
+          </div>
+        ))}
+        {p.note && <p class="mt-4 rounded-lg bg-mist p-4 text-sm leading-relaxed text-muted" data-reveal>{p.note}</p>}
+      </div>
+      <aside class="lg:col-span-4">
+        <div class="on-dark rounded-2xl bg-ink p-6 text-white lg:sticky lg:top-28" data-reveal>
+          {p.steps ? (
+            <>
+              <h3 class="font-display text-2xl">Three quick steps</h3>
+              <ol class="mt-4 space-y-4">
+                {p.steps.map((s, i) => <li class="flex gap-3"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-mint/20 font-display text-mint">{i + 1}</span><span><span class="block font-bold">{s.title}</span><span class="text-sm text-white/70">{s.text}</span></span></li>)}
+              </ol>
+            </>
+          ) : (
+            <>
+              <h3 class="font-display text-2xl leading-tight">Need help?</h3>
+              <p class="mt-2 text-sm text-white/75">Our team is happy to answer questions. Call or book a visit.</p>
+            </>
+          )}
+          <div class="mt-5 flex flex-col items-start gap-3">
+            {p.cta && (p.cta.href.startsWith('/') ? <AppointmentButton /> : <a href={p.cta.href} class="btn btn-primary" target={p.cta.external ? '_blank' : undefined} rel={p.cta.external ? 'noopener noreferrer' : undefined}>{p.cta.label} <Icon name="arrow" size={14} className="arrow" /></a>)}
+            <a href={site.phoneHref} class="inline-flex items-center gap-2 text-lg font-black"><Icon name="phone" size={18} className="text-mint" /> {site.phone}</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section class="section !pt-0">
+    <div class="wrap">
+      <h2 class="font-display text-3xl" data-reveal>More for patients</h2>
+      <div class="mt-5 grid gap-3 sm:grid-cols-3">
+        {others.map((o) => (
+          <a href={`/patients/${o.slug}`} class="group flex items-center justify-between gap-3 rounded-lg border border-line bg-white px-4 py-3.5 transition hover:border-brand hover:bg-brand hover:text-white" data-reveal>
+            <span><span class="block font-bold">{o.title}</span><span class="block text-sm text-muted transition group-hover:text-white/80">{o.short}</span></span>
+            <Icon name="arrow" size={15} />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</PageLayout>

@@ -1,0 +1,23 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow?: string;
+  lede?: string;
+  image: string;
+  imageAlt?: string;
+  position?: string;
+  crumbs?: { label: string; href?: string }[];
+  heading?: string;
+  accent?: string;
+  areas?: boolean;
+}
+const { title, description, eyebrow, lede, image, imageAlt, position, crumbs, heading = title, accent, areas } = Astro.props;
+---
+<BaseLayout title={title} description={description} image={image}>
+  <PageHero title={heading} accent={accent} areas={areas} eyebrow={eyebrow} lede={lede} image={image} imageAlt={imageAlt} position={position} crumbs={crumbs} />
+  <slot />
+</BaseLayout>

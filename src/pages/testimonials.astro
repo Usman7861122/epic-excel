@@ -1,0 +1,88 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import AppointmentButton from '../components/AppointmentButton.astro';
+import Icon from '../components/islands/Icon';
+import { googleReviewUrl, reviewCount, reviews } from '../data/reviews';
+import { site } from '../data/site';
+
+const stars = [0, 1, 2, 3, 4];
+const [featured, ...rest] = reviews;
+---
+<PageLayout
+  title="Patient Reviews | Epic Excel Pain Consultants, Beaver Falls, PA"
+  description="Read what patients say about Epic Excel Pain Consultants in Beaver Falls, PA. Real Google reviews about pain relief, caring doctors and a friendly team."
+  heading="Patient reviews"
+  eyebrow="Testimonials"
+  lede="Real words from real patients. These are public Google reviews about the doctors and team at our Beaver Falls office."
+  image="/images/testimonial-active-couple.webp"
+  imageAlt="A smiling senior couple outdoors with bicycles, enjoying an active day"
+  position="50% 40%"
+  crumbs={[{ label: 'Testimonials' }]}
+>
+  <section class="section">
+    <div class="wrap">
+      <!-- summary -->
+      <div class="grid gap-4 sm:grid-cols-3" data-reveal>
+        <div class="flex items-center gap-4 rounded-2xl border border-line bg-white p-5">
+          <span class="font-display text-5xl text-brand">{reviewCount}</span>
+          <span class="text-sm font-bold leading-tight text-ink">patient reviews<br />on Google</span>
+        </div>
+        <div class="flex items-center gap-4 rounded-2xl border border-line bg-white p-5">
+          <span class="flex gap-0.5 text-[#f5a623]" aria-hidden="true">{stars.map(() => <Icon name="star" size={22} />)}</span>
+          <span class="text-sm font-bold leading-tight text-ink">5-star stories<br />shown below</span>
+        </div>
+        <a href={googleReviewUrl} target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-4 rounded-2xl bg-ink p-5 text-white transition hover:bg-ink-2">
+          <span class="text-sm font-bold leading-tight">Been to our office?<br /><span class="text-mint">Write a Google review</span></span>
+          <Icon name="arrow" size={18} className="transition group-hover:translate-x-1" />
+        </a>
+      </div>
+
+      <!-- featured -->
+      <figure class="relative mt-8 overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-ink to-ink-2 p-7 text-white sm:p-10" data-reveal>
+        <span class="pointer-events-none absolute -right-4 -top-10 select-none font-display text-[12rem] leading-none text-white/[.06]" aria-hidden="true">”</span>
+        <div class="relative grid gap-6 lg:grid-cols-[1fr_16rem] lg:items-end">
+          <blockquote class="font-display text-[1.2rem] leading-snug sm:text-[1.45rem]">“{featured.text}”</blockquote>
+          <figcaption class="lg:text-right">
+            <span class="flex gap-0.5 text-[#f5a623] lg:justify-end" aria-label="5 out of 5 stars">{stars.map(() => <Icon name="star" size={18} />)}</span>
+            <span class="mt-2 block font-black">{featured.name}</span>
+            <span class="block text-sm text-white/65">Google review · {featured.date}</span>
+          </figcaption>
+        </div>
+      </figure>
+
+      <!-- grid -->
+      <div class="mt-6 columns-1 gap-5 md:columns-2 lg:columns-3">
+        {rest.map((r, i) => (
+          <figure class="group mb-5 break-inside-avoid rounded-2xl border border-line bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_24px_48px_-30px_rgba(11,37,64,.4)]" data-reveal style={`--d:${(i % 3) * 0.07}s`}>
+            <span class="flex gap-0.5 text-[#f5a623]" aria-label="5 out of 5 stars">{stars.map(() => <Icon name="star" size={16} />)}</span>
+            <blockquote class="mt-3 text-[.98rem] leading-relaxed text-ink">“{r.text}”</blockquote>
+            <figcaption class="mt-4 flex items-center gap-3 border-t border-line pt-4">
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand font-display text-base text-white">{r.name[0]}</span>
+              <span>
+                <span class="block text-sm font-black text-ink">{r.name}</span>
+                <span class="block text-xs text-muted">Google review · {r.date}</span>
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <p class="mx-auto mt-4 max-w-2xl text-center text-xs text-muted">
+        Reviews are public Google reviews, shown with first name and last initial. Some are shortened for space. Individual results vary.
+      </p>
+    </div>
+  </section>
+
+  <section class="on-dark relative overflow-hidden bg-gradient-to-r from-ink to-ink-2 py-12 text-white">
+    <div class="wrap flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+      <div>
+        <h2 class="font-display text-3xl leading-tight sm:text-4xl">Ready to write your own story?</h2>
+        <p class="mt-2 text-white/75">Book a visit or call {site.phone}. Mon–Fri, 8:00 AM – 4:30 PM.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <AppointmentButton />
+        <a href={site.phoneHref} class="btn btn-light"><Icon name="phone" size={16} /> {site.phone}</a>
+      </div>
+    </div>
+  </section>
+</PageLayout>
