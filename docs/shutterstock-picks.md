@@ -11,7 +11,6 @@ Services (3x2)
 - Minimally Invasive Lumbar Decompression: 4204441857
 - Regenerative Medicine: 2200027611
 - Substance Abuse Treatment: 2671895239
-- Medical Marijuana Certification: 2416511623
 
 Testimonial: 2848071365
 Blog: 2684273507, 2477644655, 2558636521
@@ -60,5 +59,4 @@ About clinic lounge: 2733428565
 - lumbar-decompression: 2159766467, 4235122701, 4238646807
 - regenerative-medicine: 2089848889, 2223228295, 2243217579
 - substance-abuse-treatment: 2838912129, 4244602795, 4240765259
-- medical-marijuana-certification: 2853953397, 4224888293, 2739181201
 - medication-management: 4235292333, 2840802567, 4218744057

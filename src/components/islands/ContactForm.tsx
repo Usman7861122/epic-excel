@@ -46,7 +46,6 @@ export default function ContactForm() {
                 <option value="" disabled>Choose one</option>
                 <option>New patient appointment</option>
                 <option>Follow-up visit</option>
-                <option>Medical marijuana certification</option>
                 <option>Recovery support</option>
                 <option>Something else</option>
               </select>

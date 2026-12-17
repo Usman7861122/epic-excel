@@ -53,14 +53,6 @@ export const services: Service[] = [
     image: '/images/service-substance-support.webp',
     icon: 'heart',
   },
-  {
-    slug: 'medical-marijuana-certification',
-    title: 'Medical Marijuana Certification',
-    short: 'Clear, compliant evaluations',
-    text: 'A careful evaluation to find out if you qualify for the state medical marijuana program, with plain answers at every step.',
-    image: '/images/service-medical-marijuana.webp',
-    icon: 'badge',
-  },
 ];
 
 export const moreServices = [

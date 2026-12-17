@@ -90,26 +90,6 @@ export const servicePages: ServicePage[] = [
     note: 'If you or someone you know is in crisis, call or text 988. For an emergency, call 911.',
   },
   {
-    slug: 'medical-marijuana-certification', title: 'Medical Marijuana Certification', short: 'Clear, compliant evaluations',
-    lede: 'A careful evaluation to find out if you qualify for the Pennsylvania medical marijuana program, with plain answers at every step.',
-    whatTitle: 'How certification works in Pennsylvania',
-    what: ['Pennsylvania patients with a qualifying medical condition can use the state program. Qualifying conditions include cancer, epilepsy, multiple sclerosis, Parkinson’s disease, PTSD, Crohn’s disease, neuropathies, certain severe chronic pain and others on the state list.', 'A state-approved physician evaluates you and, if you qualify, submits your certification to the state registry. We explain each step so nothing feels confusing.'],
-    who: ['Severe chronic pain', 'Neuropathies', 'PTSD', 'Cancer and Crohn’s disease', 'Epilepsy and multiple sclerosis', 'Other conditions on the state list'],
-    benefits: [
-      { title: 'Plain answers', text: 'We explain the rules and each step.' },
-      { title: 'Careful evaluation', text: 'A physician reviews your condition and history.' },
-      { title: 'Certification sent for you', text: 'Approved physicians submit certifications to the state registry.' },
-      { title: 'Friendly office', text: 'Respectful visits in Beaver Falls.' },
-    ],
-    steps: [{ title: 'Create a state profile', text: 'Register in the state Medical Marijuana Registry. Bring a PA driver’s license or PennDOT ID.' }, { title: 'See the physician', text: 'Schedule a visit so a physician can review your condition.' }, { title: 'Get your ID card', text: 'After approval, pay for your card on the state website and visit an approved dispensary.' }],
-    faqs: [
-      { q: 'What do I need to bring?', a: 'A Pennsylvania driver’s license or PennDOT ID is needed to register with the state.' },
-      { q: 'Who pays for the ID card?', a: 'You pay for the card on the state website after the physician approves your certification.' },
-      { q: 'Do I qualify?', a: 'It depends on your condition. Call us and our team will tell you what to expect.' },
-    ],
-    note: 'Program rules are set by the state of Pennsylvania and can change. Our team will confirm the current steps with you.',
-  },
-  {
     slug: 'medication-management', title: 'Medication Management', short: 'Safe, monitored prescribing',
     lede: 'Careful, monitored medication care that targets the cause of pain and works alongside other treatments.',
     whatTitle: 'A careful approach to pain medicine',
